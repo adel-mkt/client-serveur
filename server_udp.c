@@ -27,11 +27,11 @@ int main(int argc, char *argv[]){
     /* CODE DU SERVEUR */
 
     /* Ouvre et teste le socket */
-   sockfd = socket(PF_INET, SOCK_DGRAM, 0);  // Ouverture du socket du client
-   if(sockfd == -1){                         // Teste le socket
-            perror("socket()");              // Affiche l'erreur du socket
-            exit(0);                         // Quitte le programme
-   }
+    sockfd = socket(PF_INET, SOCK_DGRAM, 0);  // Ouverture du socket du serveur
+    if(sockfd == -1){                         // Teste le socket
+        perror("socket()");                   // Affiche l'erreur du socket
+        exit(0);                              // Quitte le programme
+    }
 
 
     /* Rempli la structure du serveur */
@@ -50,7 +50,7 @@ int main(int argc, char *argv[]){
     /* Boucle générale du serveur (infinie) */
     while(1){
         int n = recvfrom(sockfd, msg, taille_max_msg, 0, (struct sockaddr *)&client_sin, &taille_sin_client);   // Reçoit le message du client
-        msg[n] = '\0';                                                                                          // Ajout un caractere de fin de chaine
+        msg[n] = '\0';                                                                                          // Ajout d'un caractere de fin de chaine à la fin du message
         printf("Message reçu: %s\n", msg);                                                                      // Affiche le message du client
     }
 

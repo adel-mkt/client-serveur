@@ -16,7 +16,6 @@
 
 int main(int argc, char *argv[]){
    /* VARIABLE DU CLIENT */
-
     int sockfd;                                 // sockfd le descripteur de socket
     struct sockaddr_in server_sin = { 0 };      // structure d'adresse du serveur
     struct hostent *host;                       // Pointeur vers la structure descriptive de machine (hostent)   
@@ -31,11 +30,11 @@ int main(int argc, char *argv[]){
       exit(0);                                                                               // Quitte le programme
    }
 
-    /* Ouvre et teste le socket */
+   /* Ouvre et teste le socket */
    sockfd = socket(PF_INET, SOCK_DGRAM, 0);  // Ouverture du socket du client
    if(sockfd == -1){                         // Teste le socket
-            perror("socket()");              // Affiche l'erreur du socket
-            exit(0);                         // Quitte le programme
+      perror("socket()");                    // Affiche l'erreur du socket
+      exit(0);                               // Quitte le programme
    }
 
    /* Récupération et teste des informations sur l'adresse IP associé au nom de machine donné */
@@ -60,14 +59,13 @@ int main(int argc, char *argv[]){
 
    /* Envoie et teste de l'envoi du message */
    if(sendto(sockfd, msg, SIZE, 0, (struct sockaddr *)&server_sin, sizeof server_sin) == -1){  // Envoie du message
-      perror("sendto()");                                                                                // Affiche l'erreur du sendto
-      close(sockfd);                                                                                     // Ferme le socket
-      exit(0);                                                                                           // Quitte le programme
+      perror("sendto()");                                                                      // Affiche l'erreur du sendto
+      close(sockfd);                                                                           // Ferme le socket
+      exit(0);                                                                                 // Quitte le programme
    }
    
 
    printf("Message envoyé : %s\n", msg); // Confirme l'envoie et affiche le message
-
    close(sockfd);                        // Ferme le socket
    
    return 0;
